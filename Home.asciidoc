@@ -2,4 +2,4 @@ CREST - Classification Resources for Environmnetal Sequence Tags, is a collectio
 
 How to use the LCAClassifier
 
-[Installation How to install the LCAClassifier]
+Installation[How to install the LCAClassifier]
