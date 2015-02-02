@@ -20,19 +20,19 @@ An OTU table defines the distribution of an OTU across datasets and can be in de
 
 === Using individual sequence datasets ===
 
-In some cases, OTU clustering is not possible, e.g. when classifying data from shotgun transcriptomic or metagenomic sequencing experiments. For amplicon data, it may be adventagous to avoid OTU clustering in some cases. Even for separate sequence datasets, not clustered together into OTUs, the LCAClassifier will report both the weighted read abundance and number of unique sequences (i.e. richness) for each taxon if the sequence names are annotated with read abundance, i e the number of reads that each sequence represents. This annotation is produced automatically by de-noising the data with http://code.google.com/p/ampliconnoise[AmpliconNoise] and follows a simple format; the name for each sequence in the FASTA header ends with {{{_N}}}, where ''N'' represents the number of reads. Alternative accepted formats are {{{weight=N}}} or {{{reads=N}}}.
+In some cases, OTU clustering is not possible, e.g. when classifying data from shotgun transcriptomic or metagenomic sequencing experiments. For amplicon data, it may be adventagous to avoid OTU clustering in some cases. Even for separate sequence datasets, not clustered together into OTUs, the LCAClassifier will report both the weighted read abundance and number of unique sequences (i.e. richness) for each taxon if the sequence names are annotated with read abundance, i e the number of reads that each sequence represents. This annotation is produced automatically by de-noising the data with http://code.google.com/p/ampliconnoise[AmpliconNoise] and follows a simple format; the name for each sequence in the FASTA header ends with _N, where ''N'' represents the number of reads. Alternative accepted formats are weight=N or reads=N.
 
 == Aligning sequences using Megablast ==
 
 First download and unpack the NCBI blastall suite from ftp://ftp.ncbi.nlm.nih.gov/blast/executables/release/LATEST/ and place the binary for Megablast (and the other programs) in your PATH. Then use Megablast to align your environmental SSU rRNA sequences to the Silvamod or Greengenes reference databases that are installed automatically with the LCAClassifier. Other marker genes can also be used, but require that the construction of a custom database (see below). 
 
-Silvamod and Greengenes are installed in the directory where LCAClassifier was installed, under {{{parts/flatdb}}}. 
+Silvamod and Greengenes are installed in the directory where LCAClassifier was installed, under parts/flatdb. 
 
 === Example ===
 
-To align the sequences of fasta file {{{dataset1.fa}}} to the Silvamod database, providing LCAClassifier was installed in the home directory, use, for legacy Megablast:
+To align the sequences of fasta file dataset1.fa to the Silvamod database, providing LCAClassifier was installed in the home directory, use, for legacy Megablast:
 
- {{{megablast -i dataset1.fa -d ~/LCAClassifier/parts/flatdb/silvamod/silvamod.fasta -b100 -v100 -m7 -o dataset1_silvamod.xml}}}
+ <nowiki>megablast -i dataset1.fa -d ~/LCAClassifier/parts/flatdb/silvamod/silvamod.fasta -b100 -v100 -m7 -o dataset1_silvamod.xml</nowiki>
 
 or, for the BLAST+ suite:
 
