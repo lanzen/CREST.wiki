@@ -32,11 +32,11 @@ Silvamod and Greengenes are installed in the directory where LCAClassifier was i
 
 To align the sequences of fasta file dataset1.fa to the Silvamod database, providing LCAClassifier was installed in the home directory, use, for legacy Megablast:
 
- <nowiki>megablast -i dataset1.fa -d ~/LCAClassifier/parts/flatdb/silvamod/silvamod.fasta -b100 -v100 -m7 -o dataset1_silvamod.xml</nowiki>
+ megablast -i dataset1.fa -d ~/LCAClassifier/parts/flatdb/silvamod/silvamod.fasta -b100 -v100 -m7 -o dataset1_silvamod.xml
 
 or, for the BLAST+ suite:
 
- {{{blastn -task megablast -query dataset1.fa -db ~/LCAClassifier/parts/flatdb/silvamod/silvamod.fasta -num_alignments 100 -outfmt 5 -out dataset1_silvamod.xml}}}
+ blastn -task megablast -query dataset1.fa -db ~/LCAClassifier/parts/flatdb/silvamod/silvamod.fasta -num_alignments 100 -outfmt 5 -out dataset1_silvamod.xml
 
 Alignments will be written to the file dataset1_silvamod.xml. 
 
@@ -44,45 +44,45 @@ Alignments will be written to the file dataset1_silvamod.xml.
 
 The executable for the LCAClassifier is called {{{classify}}} and uses a very simple command line interface:
 
- {{{classify [options] alignment-file(s).xml}}}
+ classify [options] alignment-file(s).xml
 
 To classify the alignment file {{{dataset1_silvamod.xml}}} using default parameters, simply use:
 
- {{{classify dataset1_silvamod.xml}}}
+ classify dataset1_silvamod.xml
 
-Silvamod is the default reference database. In case greengenes was used instead, the {{{-d}}} option must be used to specify the database name:
+Silvamod is the default reference database. In case greengenes was used instead, the -d option must be used to specify the database name:
 
- {{{classify -d greengenes dataset1_greengenes.xml}}}
+ classify -d greengenes dataset1_greengenes.xml
 
-Let's say that {{{dataset1.fa}}} contains representative OTU sequneces. Normally, we would be more interested in the taxonomic composition across each individual sample included in that dataset. The information of how OTUs are distributed will then be contained in an OTU-table, for example called {{{dataset1_OTUs.csv}}}. To incorporate this information, use: 
+Let's say that dataset1.fa contains representative OTU sequneces. Normally, we would be more interested in the taxonomic composition across each individual sample included in that dataset. The information of how OTUs are distributed will then be contained in an OTU-table, for example called dataset1_OTUs.csv. To incorporate this information, use: 
 
- {{{classify -t dataset1_OTUs.csv dataset1_silvamod.xml}}}
+ classify -t dataset1_OTUs.csv dataset1_silvamod.xml
 
 If the OTU table is instead in http://biom-format.org/[BIOM-format], we use the -b option:
 
-  {{{classify -b dataset1_OTUs.biom dataset1_silvamod.xml}}}
+  classify -b dataset1_OTUs.biom dataset1_silvamod.xml
 
 In both cases, a new OTU-table, in the same format and with the same name as given, will be written to the output directory, with taxonomic annotations added (for text-format as an extra column and for BIOM as observation metadata using the key {{{taxonomy}}}. We can also write annotated fasta-file, if the representative sequences are provided (option -i):
 
- {{{classify -i dataset1.fa -b dataset1_OTUs.biom dataset1_silvamod.xml}}}
+ classify -i dataset1.fa -b dataset1_OTUs.biom dataset1_silvamod.xml
 
 To specify output directory name, use option -o:
 
- {{{classify -o dataset1_CREST_Out -i dataset1.fa -b dataset1_OTUs.biom dataset1_silvamod.xml}}}
+ classify -o dataset1_CREST_Out -i dataset1.fa -b dataset1_OTUs.biom dataset1_silvamod.xml
 
-If several datasets, not clustered into common OTUs, were aligned to the reference database, classification can be carried out for alignment XML file at a time, or simultaneously for several files. The advantage of the later option is that rows will always be inserted in the composition output files for all taxa that are present in at least one of the datasets, even if they are not present in all. For example, to classify {{{dataset1_silvamod.xml.gz}}} and {{{dataset2_silvamod.xml.gz}}} simultaneously, use:
+If several datasets, not clustered into common OTUs, were aligned to the reference database, classification can be carried out for alignment XML file at a time, or simultaneously for several files. The advantage of the later option is that rows will always be inserted in the composition output files for all taxa that are present in at least one of the datasets, even if they are not present in all. For example, to classify dataset1_silvamod.xml.gz and dataset2_silvamod.xml.gz simultaneously, use:
 
- {{{classify dataset1_silvamod.xml.gz dataset2_silvamod.xml.gz}}}
+ classify dataset1_silvamod.xml.gz dataset2_silvamod.xml.gz
 
 Note that gzip-compressed alignment files can be used - practical for avoiding to use a lot of disk space!
 
 === Output ===
 
-The output of LCAClassifier is written to the directory specified by option -o (by default {{{CREST_Results}}}. It produces at least two output files for each sample dataset classified. If an OTU-table is provided, the output files are named after sample names used in it. If not, they are named using the XML alignment files from which they were derived.
+The output of LCAClassifier is written to the directory specified by option -o (by default CREST_Results. It produces at least two output files for each sample dataset classified. If an OTU-table is provided, the output files are named after sample names used in it. If not, they are named using the XML alignment files from which they were derived.
 
 ==== Sample-specific files ====
 
-For example, for a (compressed) alignment file named {{{Dataset.xml.gz}}} and no specified OTU-table, LCAClassifier will write the following files:
+For example, for a (compressed) alignment file named Dataset.xml.gz and no specified OTU-table, LCAClassifier will write the following files:
 
 *{{{Dataset_Composition.tsv}}}*<br/>
 Written by default, this file contains the taxonomical composition of the dataset in tab-separated text format, designed for reading in a spreadsheet editor like Open Office (or Excel). Composition is given separately for each rank from domain to species, starting with a meta-level giving the total number of reads, classified and unclassfied reads. For each taxon, the total number of reads, its relative abundance, number of unique sequences and a chao estimate of total unique sequences is given. For each rank, the total number of reads assigned to that rank or better is also given.
