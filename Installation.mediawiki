@@ -16,7 +16,7 @@ Download the [http://services.cbu.uib.no/supplementary/crest/LCAClassifier2.0.3.
 
 Or download the development version using [http://en.wikipedia.org/wiki/Apache_Subversion svn]:
 
- <nowiki>svn co https://lcaclassifier.googlecode.com/svn/trunk/ LCAClassifier}}}
+ <nowiki>svn co https://lcaclassifier.googlecode.com/svn/trunk/ LCAClassifier</nowiki>
 
 Then go to the LCAClassifier directory and run the boostrap.py installation script:
 
