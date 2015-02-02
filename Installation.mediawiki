@@ -3,7 +3,7 @@
 == Requirements ==
 
 
-[http://www.python.org python Python] (v.2.7 or higher) (included as part of recent MacOSX and Linux distributions).
+[http://www.python.org Python] (v.2.7 or higher) (included as part of recent MacOSX and Linux distributions).
 
 [https://pythonhosted.org/setuptools/ Python setuptools]
 
