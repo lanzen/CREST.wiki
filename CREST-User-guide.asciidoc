@@ -20,11 +20,11 @@ An OTU table defines the distribution of an OTU across datasets and can be in de
 
 === Using individual sequence datasets ===
 
-In some cases, OTU clustering is not possible, e.g. when classifying data from shotgun transcriptomic or metagenomic sequencing experiments. For amplicon data, it may be adventagous to avoid OTU clustering in some cases. Even for separate sequence datasets, not clustered together into OTUs, the LCAClassifier will report both the weighted read abundance and number of unique sequences (i.e. richness) for each taxon if the sequence names are annotated with read abundance, i e the number of reads that each sequence represents. This annotation is produced automatically by de-noising the data with [http://code.google.com/p/ampliconnoise AmpliconNoise] and follows a simple format; the name for each sequence in the FASTA header ends with {{{_N}}}, where ''N'' represents the number of reads. Alternative accepted formats are {{{weight=N}}} or {{{reads=N}}}.
+In some cases, OTU clustering is not possible, e.g. when classifying data from shotgun transcriptomic or metagenomic sequencing experiments. For amplicon data, it may be adventagous to avoid OTU clustering in some cases. Even for separate sequence datasets, not clustered together into OTUs, the LCAClassifier will report both the weighted read abundance and number of unique sequences (i.e. richness) for each taxon if the sequence names are annotated with read abundance, i e the number of reads that each sequence represents. This annotation is produced automatically by de-noising the data with http://code.google.com/p/ampliconnoise[AmpliconNoise] and follows a simple format; the name for each sequence in the FASTA header ends with {{{_N}}}, where ''N'' represents the number of reads. Alternative accepted formats are {{{weight=N}}} or {{{reads=N}}}.
 
 == Aligning sequences using Megablast ==
 
-First download and unpack the NCBI blastall suite from [ftp://ftp.ncbi.nlm.nih.gov/blast/executables/release/LATEST/] and place the binary for Megablast (and the other programs) in your PATH. Then use Megablast to align your environmental SSU rRNA sequences to the Silvamod or Greengenes reference databases that are installed automatically with the LCAClassifier. Other marker genes can also be used, but require that the construction of a custom database (see below). 
+First download and unpack the NCBI blastall suite from ftp://ftp.ncbi.nlm.nih.gov/blast/executables/release/LATEST/ and place the binary for Megablast (and the other programs) in your PATH. Then use Megablast to align your environmental SSU rRNA sequences to the Silvamod or Greengenes reference databases that are installed automatically with the LCAClassifier. Other marker genes can also be used, but require that the construction of a custom database (see below). 
 
 Silvamod and Greengenes are installed in the directory where LCAClassifier was installed, under {{{parts/flatdb}}}. 
 
@@ -58,7 +58,7 @@ Let's say that {{{dataset1.fa}}} contains representative OTU sequneces. Normally
 
  {{{classify -t dataset1_OTUs.csv dataset1_silvamod.xml}}}
 
-If the OTU table is instead in [http://biom-format.org/ BIOM-format], we use the -b option:
+If the OTU table is instead in http://biom-format.org/[BIOM-format], we use the -b option:
 
   {{{classify -b dataset1_OTUs.biom dataset1_silvamod.xml}}}
 
@@ -115,7 +115,7 @@ number of unique OTUs for each taxon
 *{{{<Sequence-input-file-name> (if given) +"_Assigned.fasta"}}}*
 sequences with assignments added in FASTA header. Written with option -i
 
-*[http://services.cbu.uib.no/supplementary/crest/LCAClassifier_Example_Output.zip Download example output files]*
+*http://services.cbu.uib.no/supplementary/crest/LCAClassifier_Example_Output.zip[Download example output files]*
 
 === Other options ===
 
@@ -131,7 +131,7 @@ sequences with assignments added in FASTA header. Written with option -i
 
 *-i fasta-file:* By default sequences in the taxonomically annotatated FASTA-output (_Assignments.fasta) are taken directly from the alignment XML file. This means that un-aligned sequence stretches or completely un-aligned sequences are ignored. This option instead uses the sequences from the supplied FASTA-file
 
-*-q qual-file:* This option works like -i, but instead accepts a file with [http://en.wikipedia.org/wiki/Phred_quality_score Phred quality scores] in fasta.qual format and outputs an annotated .qual file.
+*-q qual-file:* This option works like -i, but instead accepts a file with http://en.wikipedia.org/wiki/Phred_quality_score[Phred quality scores] in fasta.qual format and outputs an annotated .qual file.
 
 *-v:* Use Verbose mode. Outputs information about interesting
                         assignments to standard out.
@@ -141,7 +141,7 @@ sequences with assignments added in FASTA header. Written with option -i
 
 == Constructing a custom reference database ==
 
-Starting from a reference alignment of a phylogenetic marker gene annotated with taxonomical information, the script *{{{nds2CREST.py}}}* can create a custom reference database for use with the LCAClassifier. We recommend using the program [http://www.arb-home.de ARB] to create and annotate such an alignment from a set of sequences.
+Starting from a reference alignment of a phylogenetic marker gene annotated with taxonomical information, the script *{{{nds2CREST.py}}}* can create a custom reference database for use with the LCAClassifier. We recommend using the program http://www.arb-home.de[ARB] to create and annotate such an alignment from a set of sequences.
 
 nds2CREST.py requires three different input files: 
 
@@ -153,7 +153,7 @@ nds2CREST.py requires three different input files:
  * *Example:* {{{A16379	Bacteria/Proteobacteria/Gammaproteobacteria_1/Pasteurellales_Pasteurellaceae/Haemophilus	Haemophilus ducreyi}}}
 
 
-3. A tab-separated text file containing the changes to be made to the taxonomic structure (*{{{MCF.txt}}}* in the example below). These changes can also be used as a proof-reading; in case they were already carried out, the script simply confirms them and if not they are carried out. To discard this option, use an empty "manual changes file" (MCF). [http://services.cbu.uib.no/supplementary/crest/ManualChanges_example.csv Download an example describing the file format of the MCF]
+3. A tab-separated text file containing the changes to be made to the taxonomic structure (*{{{MCF.txt}}}* in the example below). These changes can also be used as a proof-reading; in case they were already carried out, the script simply confirms them and if not they are carried out. To discard this option, use an empty "manual changes file" (MCF). http://services.cbu.uib.no/supplementary/crest/ManualChanges_example.csv[Download an example describing the file format of the MCF]
 
 The script nds2CREST is then run using (replace "$LCADir" with the installation direcrory of the LCAClassifier):
 
@@ -163,7 +163,7 @@ This may result in a list of warnings being written to standard.error if for exa
 
 After successful completion, nds2CREST will create three new files:
 
- # *database-name.tre:* the taxonomy of the reference database in [http://en.wikipedia.org/wiki/Newick_format Newick format], each taxon represented by a unique numeral identifier
+ # *database-name.tre:* the taxonomy of the reference database in http://en.wikipedia.org/wiki/Newick_format[Newick format], each taxon represented by a unique numeral identifier
  # *database-name.map:*  a mapping file, mapping the taxa identifiers to their full names and taxonomic rank
  # *database-name.fasta:* the reference database in FASTA-format (simply the same as {{{sequences.fasta}}} but with un-mapped sequences removed).
 
