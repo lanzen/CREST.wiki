@@ -9,8 +9,8 @@ In addition to LCA classification, a minimum similarity filter is used, based on
 == Preparing sequences ==
 
 For amplicon sequences, we strongly recommend noise reduction using e.g http://code.google.com/p/ampliconnoise[AmpliconNoise] (for 454 Pyrosequencing data); 
-https://github.com/torognes/vsearch[vsearch] or http://drive5.com/uparse/ [UPARSE] for Illumina MiSeq and other platforms; 
-as well as chimera removal (using e.g. http://code.google.com/p/ampliconnoise [Perseus] or http://drive5.com/uchime/[uchime]) prior to submission. 
+https://github.com/torognes/vsearch[vsearch] or http://drive5.com/uparse/[UPARSE] for Illumina MiSeq and other platforms; 
+as well as chimera removal (using e.g. http://code.google.com/p/ampliconnoise[Perseus] or http://drive5.com/uchime/[uchime] ) prior to submission. 
 
 === Preparing an OTU table ===
 
