@@ -4,7 +4,7 @@ CREST - Classification Resources for Environmnetal Sequence Tags, is a collectio
 
 **[[Installation]]**
 
-## Classification databases supported
+ Classification databases supported
 
 **SilvaMod** was derived by manual curation of the https://www.arb-silva.de/documentation/release-106/[SILVA nr SSU Ref]. It supports SSU sequences from bacteria and archaea (16S) as well as eukaryotes (18S), with a high level of manual curation and defined environmental clades.
 
