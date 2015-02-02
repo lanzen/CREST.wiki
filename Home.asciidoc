@@ -8,15 +8,15 @@ In addition to LCA classification, a minimum similarity filter is used, based on
 
 == Preparing sequences ==
 
-For amplicon sequences, we strongly recommend noise reduction using e.g http://code.google.com/p/ampliconnoise [AmpliconNoise] (for 454 Pyrosequencing data); 
-https://github.com/torognes/vsearch [vsearch] or http://drive5.com/uparse/ [UPARSE] for Illumina MiSeq and other platforms; 
-as well as chimera removal (using e.g. http://code.google.com/p/ampliconnoise [Perseus] or http://drive5.com/uchime/ [UCHIME]) prior to submission. 
+For amplicon sequences, we strongly recommend noise reduction using e.g http://code.google.com/p/ampliconnoise[AmpliconNoise] (for 454 Pyrosequencing data); 
+https://github.com/torognes/vsearch[vsearch] or http://drive5.com/uparse/ [UPARSE] for Illumina MiSeq and other platforms; 
+as well as chimera removal (using e.g. http://code.google.com/p/ampliconnoise [Perseus] or http://drive5.com/uchime/[uchime]) prior to submission. 
 
 === Preparing an OTU table ===
 
 For _amplicon sequencing_ experiments with many replicates or similar samples (>~10), we highly recommend that the datasets are clustered into Operational Taxonomic Units (OTUs), prior to classification. OTUs can either be defined as unique sequences (100 % identity) shared between datasets, or representative sequences for a cluster of similar sequences (often 97% identity with maximum- or average linkage is used). OTU clustering is carried out by default in all of the denoising pipelines mentioned above. The LCAClassifier can then use the distribution data of OTUs across datasets, in order to determine weighted relative abundance for each taxon across datasets, as well are OTU richness and a Chao-estimate of total richness.
 
-An OTU table defines the distribution of an OTU across datasets and can be in delimeted text format or in http://biom-format.org/ [BIOM-format] (the later is default in QIIME and the former in many other applications). Make sure to divide datasets into combinations that "make sense", i.e. that you want to analyse together, before OTU clustering. For example, dividing data from a sequencing run of two separate experiements, or merging together data from two sequencing runs belonging to the same experiment. Also make sure sequence / OTU names in the OTU table correspond to those used in the FASTA file with representative sequences, to be aligned.
+An OTU table defines the distribution of an OTU across datasets and can be in delimeted text format or in http://biom-format.org/[BIOM-format] (the later is default in QIIME and the former in many other applications). Make sure to divide datasets into combinations that "make sense", i.e. that you want to analyse together, before OTU clustering. For example, dividing data from a sequencing run of two separate experiements, or merging together data from two sequencing runs belonging to the same experiment. Also make sure sequence / OTU names in the OTU table correspond to those used in the FASTA file with representative sequences, to be aligned.
 
 === Using individual sequence datasets ===
 
