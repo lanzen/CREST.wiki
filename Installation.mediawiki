@@ -16,7 +16,7 @@ Download the [http://services.cbu.uib.no/supplementary/crest/LCAClassifier2.0.3.
 
 Or download the development version using [http://en.wikipedia.org/wiki/Apache_Subversion svn]:
 
- <nowiki>git clone https://github.com:lanzen/CREST.git</nowiki>
+ <nowiki>git clone https://github.com/lanzen/CREST.git</nowiki>
 
 Then go to the LCAClassifier directory and run the script install.sh:
 
