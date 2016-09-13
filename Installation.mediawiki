@@ -7,7 +7,7 @@
 
 [https://pythonhosted.org/setuptools/ Python setuptools]
 
-It also requires Python header files to be installed [https://packages.debian.org/sid/python-dev|Python-Dev]
+It also requires Python header files to be installed e.g. Python-Dev [https://packages.debian.org/sid/python-dev]
 
 LCAClassifier uses pairwise alignments to a reference database of marker genes (such as [http://en.wikipedia.org/wiki/Ribosomal_RNA SSU rRNA]) as input. 
 Alignment files must be in XML format and produced by the NCBI blastall suit. For best performance, we recommend the Megablast algorithm. Megablast is both implemented as a separate program in NCBI's legacy Blastall suite, that can be downloaded from  [ftp://ftp.ncbi.nlm.nih.gov/blast/executables/release/LATEST/]; or as part of the _blastn_ program of the newer BLAST+ implementation, available at [ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/]. The later implementation is slightly faster.
