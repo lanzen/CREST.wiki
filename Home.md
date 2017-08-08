@@ -9,7 +9,7 @@ If you use CREST or the LCAClassifier in your research, please cite:
 
 ## Classification databases supported
 
-**SilvaMod** was derived by manual curation of the [SILVA nr SSU Ref v128](https://www.arb-silva.de/documentation/release-129/). It supports SSU sequences from bacteria and archaea (16S) as well as eukaryotes (18S), with a high level of manual curation and defined environmental clades.
+**SilvaMod** was derived by manual curation of the [SILVA nr SSU Ref v128](https://www.arb-silva.de/documentation/release-128/). It supports SSU sequences from bacteria and archaea (16S) as well as eukaryotes (18S), with a high level of manual curation and defined environmental clades.
 
 **[Greengenes](http://greengenes.secondgenome.com)** is an alternative reference database for classification of prokaryotic 16S, curated and maintained by The Greengenes Database Consortium. Release supported: May 2013
 
