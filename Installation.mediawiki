@@ -19,7 +19,7 @@ Download the [https://github.com/lanzen/CREST/releases/download/3.0.3/LCAClassif
 
  <nowiki>tar -xvzf LCAClassifier3.0.3.tar.gz</nowiki>
 
-Or download the development version using [http://en.wikipedia.org/wiki/Apache_Subversion svn]:
+Or download the development version using git:
 
  <nowiki>git clone https://github.com/lanzen/CREST.git</nowiki>
 
