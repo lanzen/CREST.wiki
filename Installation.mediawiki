@@ -15,9 +15,9 @@ Alignment files must be in XML format and produced by the NCBI blastall suit. Fo
 
 == Installation procedure ==
 
-Download the [http://services.cbu.uib.no/supplementary/crest/LCAClassifier2.0.4.tar.gz latest stable distribution] and expand it using tar:
+Download the [releases/latest latest stable distribution] and expand it using tar:
 
- <nowiki>tar -xvzf LCAClassifier2.0.4.tar.gz</nowiki>
+ <nowiki>tar -xvzf LCAClassifier3.0.3.tar.gz</nowiki>
 
 Or download the development version using [http://en.wikipedia.org/wiki/Apache_Subversion svn]:
 
