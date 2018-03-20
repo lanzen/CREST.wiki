@@ -32,11 +32,11 @@ Silvamod and Greengenes are installed in the directory where LCAClassifier was i
 
 To align the sequences of fasta file dataset1.fa to the Silvamod database, providing LCAClassifier was installed in the home directory, use, for legacy Megablast:
 
- megablast -i dataset1.fa -d ~/LCAClassifier/parts/flatdb/silvamod/silvamod.fasta -b100 -v100 -m7 -o dataset1_silvamod.xml
+ megablast -i dataset1.fa -d ~/LCAClassifier/parts/flatdb/silvamod/silvamod128.fasta -b100 -v100 -m7 -o dataset1_silvamod.xml
 
 or, for the BLAST+ suite:
 
- blastn -task megablast -query dataset1.fa -db ~/LCAClassifier/parts/flatdb/silvamod/silvamod.fasta -num_alignments 100 -outfmt 5 -out dataset1_silvamod.xml
+ blastn -task megablast -query dataset1.fa -db ~/LCAClassifier/parts/flatdb/silvamod/silvamod128.fasta -num_alignments 100 -outfmt 5 -out dataset1_silvamod.xml
 
 Alignments will be written to the file dataset1_silvamod.xml. 
 
