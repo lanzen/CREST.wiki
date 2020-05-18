@@ -121,6 +121,8 @@ sequences with assignments added in FASTA header. Written with option -i
 
 *-h:* shows a help message listing all options
 
+*-a: BI-weights-file* calculates biotic index using the submitted file specifying the index weights (e.g. [microgAMBI for 16S]http://services.cbu.uib.no/supplementary/crest/microgambi2017.tsv
+
 *-r:* LCA bitscore range in percent (given as an integer >0; default = 2)
 
 *-s:* Minimum bit-score for classification (integer >0; default = 155)
